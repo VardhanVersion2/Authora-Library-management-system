@@ -1,46 +1,101 @@
-# 📚 Library Management System (Backend API)
+# Authora — Library Management Backend
 
-A robust, enterprise-grade RESTful backend application built with Java and Spring Boot. This serves as the core engine for the Library Management System MVP, handling business logic, member operations, data persistence, and inventory tracking.
+A RESTful library management backend built with Java and Spring Boot. Authora supports book inventory operations and library member management through a layered application architecture.
 
+## Features
 
+- Create, read, update, and delete book records
+- Search catalog data by title or author
+- Create and manage library members
+- Track member allotment workflows
+- Persistent relational entity mapping with Spring Data JPA
+- H2 support for local development and testing
+- PostgreSQL/MySQL configuration for deployment
 
-## THIS IS BOOK CATALOGUE 
+## Technology
 
-<img width="820" height="299" alt="image" src="https://github.com/user-attachments/assets/d58c0b11-3a66-4b4b-9e3e-f1bf1d498ff8" />
+- Java 17+
+- Spring Boot 3
+- Spring Web
+- Spring Data JPA
+- Maven
+- PostgreSQL / MySQL
+- H2
 
-## THIS IS MEMBER ALOTTMENT DASHBAORD
-
-<img width="947" height="422" alt="Screenshot 2026-07-19 160314" src="https://github.com/user-attachments/assets/1652a53f-4625-44cc-92d5-2bf5d0fd1295" />
-
-
-## 🚀 Core Features
-
-- **Book Inventory Operations:** Full CRUD APIs to manage books (add new arrivals, update details, search by titles/authors, and handle cataloging).
-- **Member Management:** Comprehensive tracking of library members, registration records, and active profiles.
-- **Layered Architecture:** Strict separation of concerns using the standard Controller-Service-Repository pattern for scalability and easy maintenance.
-- **Database Automation:** Structured data mapping using Hibernate/JPA to manage relational entities smoothly.
-
-## 🛠️ Tech Stack
-
-- **Language:** Java 17+
-- **Framework:** Spring Boot 3.x (Spring Web, Spring Data JPA)
-- **Build Tool:** Maven
-- **Database:** PostgreSQL / MySQL (or H2 for local memory testing)
-
-## 📁 Project Architecture & Layout
-
-The codebase is modularly organized under the `com.testing.testing` package:
+## Architecture
 
 ```text
-├── .mvn/wrapper              # Maven Wrapper files
-├── src/
-│   ├── main/
-│   │   ├── java/com/testing/testing/
-│   │   │   ├── controller/   # REST Endpoints (BookController, MemberController)
-│   │   │   ├── service/      # Business Logic & Rules (BookService, MemberService)
-│   │   │   ├── repository/   # Database Access Layers (BookRepository, MemberRepository)
-│   │   │   ├── entity/       # Database Models (BookEntity, MemberEntity)
-│   │   │   └── TestingApplication.java  # Main Application Entry Point
-│   │   └── resources/
-│   │       └── application.properties   # App Environment Configurations
-└── pom.xml                   # Maven Dependencies & Plugins configuration
+HTTP clients
+    |
+    v
+REST Controllers
+    |
+    v
+Service layer
+    |
+    v
+Repositories
+    |
+    v
+JPA entities / relational database
+```
+
+The project separates HTTP handling, business rules, persistence access, and domain entities.
+
+```text
+src/main/java/com/testing/testing/
+  controller/    REST endpoints
+  service/       Business logic
+  repository/    Spring Data repositories
+  entity/        JPA entities
+  TestingApplication.java
+src/test/        Spring test setup
+pom.xml          Maven dependencies
+```
+
+## API overview
+
+The application currently exposes controller endpoints for book and member operations. Start with the controller classes under `src/main/java/com/testing/testing/controller` for the exact route set and request/response shapes.
+
+## Run locally
+
+Requirements:
+
+- JDK 17 or newer
+- Maven 3.9+ or the Maven Wrapper
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+For environments without the wrapper executable, use:
+
+```powershell
+mvn spring-boot:run
+```
+
+The application uses `src/main/resources/application.properties` for database and server configuration.
+
+To keep local setup reproducible, provide environment-specific database properties rather than committing database credentials.
+
+## Tests
+
+```powershell
+.\mvnw.cmd test
+```
+
+Additional endpoint tests, persistence integration tests, and validation/security tests should be added as the API grows.
+
+## Engineering improvements roadmap
+
+- Add OpenAPI / Swagger documentation
+- Introduce DTO and validation layers
+- Add pagination and filtering
+- Add authentication and role-based authorization
+- Add transaction and concurrency tests for allotment workflows
+- Add Docker Compose for application and database startup
+- Add CI with build, test, and coverage reporting
+
+## License
+
+MIT
